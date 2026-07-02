@@ -19,7 +19,14 @@ public class GatewaySecurityConfig {
                 .cors(Customizer.withDefaults()) // enable CORS origin
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll() // ✅ Allow preflight CORS
-                        .pathMatchers("/auth/**", "/api/v1/users/request-password-reset", "/api/v1/users/reset-password").permitAll()
+//                        .pathMatchers("/auth/**", "/api/v1/users/request-password-reset", "/api/v1/users/reset-password").permitAll()
+                        .pathMatchers(
+                                "/auth/**",
+                                "/api/client/**",
+                                "/api/hr/**",
+                                "/api/v1/users/request-password-reset",
+                                "/api/v1/users/reset-password"
+                        ).permitAll()
                         .anyExchange().authenticated() // All other requests require auth
                 )
                 .addFilterAt(authenticationWebFilter, SecurityWebFiltersOrder.AUTHENTICATION)
