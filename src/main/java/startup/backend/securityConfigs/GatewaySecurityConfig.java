@@ -27,9 +27,9 @@ public class GatewaySecurityConfig {
                                 "/api/v1/users/reset-password"
                         ).permitAll()
                         .anyExchange().authenticated() // All other requests require auth
-                        .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .pathMatchers("/auth/**", "/api/v1/users/request-password-reset", "/api/v1/users/reset-password").permitAll()
-                        .anyExchange().authenticated()
+//                        .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+//                        .pathMatchers("/auth/**", "/api/v1/users/request-password-reset", "/api/v1/users/reset-password").permitAll()
+//                        .anyExchange().authenticated()
                 )
                 .addFilterAt(authenticationWebFilter, SecurityWebFiltersOrder.AUTHENTICATION)
                 .build();
