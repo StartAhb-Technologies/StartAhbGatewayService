@@ -16,6 +16,8 @@ public class GatewaySecurityConfig {
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http, AuthenticationWebFilter authenticationWebFilter) {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
+                .httpBasic(ServerHttpSecurity.HttpBasicSpec::disable)
+                .formLogin(ServerHttpSecurity.FormLoginSpec::disable)
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll() // ✅ Allow preflight CORS
 //                        .pathMatchers("/auth/**", "/api/v1/users/request-password-reset", "/api/v1/users/reset-password").permitAll()
@@ -24,12 +26,14 @@ public class GatewaySecurityConfig {
                                 "/api/client/**",
                                 "/api/hr/**",
                                 "/api/v1/users/request-password-reset",
-                                "/api/v1/users/reset-password"
+                                "/api/v1/users/reset-password",
+                                "/ws/**",
+                                "/ws-chat/**"      // <-- add this
                         ).permitAll()
                         .anyExchange().authenticated() // All other requests require auth
-                        .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .pathMatchers("/auth/**", "/api/v1/users/request-password-reset", "/api/v1/users/reset-password").permitAll()
-                        .anyExchange().authenticated()
+//                        .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+//                        .pathMatchers("/auth/**", "/api/v1/users/request-password-reset", "/api/v1/users/reset-password").permitAll()
+//                        .anyExchange().authenticated()
                 )
                 .addFilterAt(authenticationWebFilter, SecurityWebFiltersOrder.AUTHENTICATION)
                 .build();
