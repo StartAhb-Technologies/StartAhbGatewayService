@@ -23,15 +23,18 @@ public class SecurityConfigurations {
     public ReactiveAuthenticationManager reactiveAuthenticationManager(JwtTokenUtil jwtUtil) {
         return authentication -> {
             String token = authentication.getCredentials().toString();
+            try {
+                if (!jwtUtil.isValidJwtFormat(token) || jwtUtil.isTokenExpired(token)) {
+                    return Mono.error(new BadCredentialsException("Invalid or expired token"));
+                }
 
-            if (!jwtUtil.isValidJwtFormat(token) || jwtUtil.isTokenExpired(token)) {
-                return Mono.error(new BadCredentialsException("Invalid or expired token"));
+                String username = jwtUtil.extractUsername(token);
+                List<GrantedAuthority> authorities = new ArrayList<>(); // You can populate roles here if needed
+
+                return Mono.just(new UsernamePasswordAuthenticationToken(username, token, authorities));
+            } catch (Exception ex) {
+                return Mono.error(new BadCredentialsException("Invalid or expired token", ex));
             }
-
-            String username = jwtUtil.extractUsername(token);
-            List<GrantedAuthority> authorities = new ArrayList<>(); // You can populate roles here if needed
-
-            return Mono.just(new UsernamePasswordAuthenticationToken(username, token, authorities));
         };
     }
 

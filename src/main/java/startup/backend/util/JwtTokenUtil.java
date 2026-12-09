@@ -41,7 +41,7 @@ public class JwtTokenUtil {
             long currentTime = System.currentTimeMillis();
             long tokenExpirationTime = expiration.getTime();
             return tokenExpirationTime < (currentTime - ALLOWED_CLOCK_SKEW);
-        } catch (JwtTokenException e) {
+        } catch (JwtTokenExpiredException | JwtTokenException | JwtException e) {
             logError("Error while checking token expiration", e);
             return true;
         }
