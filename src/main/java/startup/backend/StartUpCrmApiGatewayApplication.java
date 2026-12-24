@@ -10,6 +10,7 @@ public class StartUpCrmApiGatewayApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(StartUpCrmApiGatewayApplication.class, args);
+		System.out.println("Gateway is Running..");
 	}
 
 }
